@@ -69,9 +69,9 @@ input{position:absolute;opacity:0;width:1px;height:1px}
 <div id="stage" aria-label="照片輪轉"></div>
 <p id="cap"></p>
 <footer>
-<button id="prev" aria-label="上一張">上一張</button>
-<button id="play" aria-label="暫停">暫停</button>
-<button id="next" aria-label="下一張">下一張</button>
+
+
+
 
 </footer>
 <div id="ov" hidden><div class="ovh"><img id="ovi" alt=""><div id="ovt"></div></div><div id="ovg"></div></div><div id="lb" hidden></div>
@@ -112,7 +112,7 @@ function render(){
     c.style.pointerEvents=d>3.2?'none':'auto';
   });
   var cur=cIdx(),g=G[cur];
-  cap.textContent=g.date+'　'+(cur+1)+' / '+n+'\n'+(g.cv.length?'左右滑動換日期，點中間的照片看當天借的 '+g.cv.length+' 本書':'這一天的封面還在整理中');
+  cap.textContent=g.date+'　'+(cur+1)+' / '+n;
 }
 function moveTo(target,d){from=pos;to=target;t0=performance.now();dur=d;state='move'}
 function goTo(k){
@@ -217,11 +217,11 @@ document.addEventListener('keydown',function(e){
   if(opened)return;
   if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if(e.key==='Enter'&&document.activeElement===document.body)openG(cIdx());
 });
-document.getElementById('next').onclick=function(){step(1)};
-document.getElementById('prev').onclick=function(){step(-1)};
-var pb=document.getElementById('play');
-pb.onclick=function(){playing=!playing;pb.textContent=playing?'暫停':'播放';pb.setAttribute('aria-label',pb.textContent);holdT=performance.now()};
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;pb.textContent='播放'}
+
+
+
+
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false}
 window.addEventListener('resize',size);
 build();requestAnimationFrame(tick);
 })();
